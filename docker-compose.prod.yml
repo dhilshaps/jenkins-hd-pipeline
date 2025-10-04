@@ -1,0 +1,16 @@
+services:
+  web:
+    image: dhilshaps12/jenkins-hd-demo:prod
+    container_name: hd_prod_web
+    ports:
+      - "8082:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fSs", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+

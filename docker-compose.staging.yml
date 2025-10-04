@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    image: dhilshaps12/jenkins-hd-demo:staging
+    container_name: hd_staging_web
+    ports:
+      - "8081:3000"
+    environment:
+      - NODE_ENV=staging
+    healthcheck:
+      test: ["CMD", "curl", "-fSs", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
